@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cartier</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/lightbox2@2/dist/css/lightbox.min.css" rel="stylesheet" />
+
+  <style>
+* {
+    text-decoration: none;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Perandory;
+}
+
+body {
+    background-color: #121212;
+    color: #333;
+    overflow-y: auto; 
+}
+
+/* --- Navbar and Header --- */
+.navbar {
+    position: fixed;
+    background: #3a0201;
+    font-family: Perandory;
+    padding-right: 15px;
+    padding-left: 15px;
+    width: 100%;
+}
+
+.navdiv {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    height: 35px;   /* smaller logo */
+    width: auto;
+    transform: translateX(20px);
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+}
+
+.navbar li {
+    margin: 0 15px;
+}
+
+.navbar li a {
+    color: #bc9864;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.navbar li a:hover {
+    color: gold;
+}
+
+.cart-link {
+    font-size: 22.5px;
+    color: #bc9864;
+    padding: 5px;
+}
+
+.cart-link:hover {
+    color: white;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #3a0201;
+    color: #bc9864;
+    padding: 15px 20px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+/* --- Sidebar --- */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.hamburger {
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -250px;
+    height: 100%;
+    width: 250px;
+    background-color: #3a0201;
+    color: #bc9864;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px 0 20px 0;
+    transition: right 0.3s ease;
+    z-index: 1000;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.sidebar ul li {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid gray;
+}
+
+.sidebar ul li a {
+    color: #bc9864;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.sidebar ul li a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.sidebar.active {
+    right: 0;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    z-index: 500;
+}
+
+.overlay.active {
+    display: block;
+}
+
+main {
+    margin: 100px auto 120px;   /* space below fixed header + center horizontally */
+    padding: 0 20px;
+    max-width: 1200px;          /* keeps content readable */
+}
+
+main h2 {
+    font-family: 'Didot', serif;
+    font-size: 3rem;
+    margin-bottom: 30px;
+    text-align: center;
+    color: white;
+}
+
+.campaigns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    justify-content: center;    /* centers campaigns inside main */
+}
+
+.campaign-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 8px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.campaign-item:hover {
+    transform: scale(1.05);
+}
+
+.campaign-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.caption {
+    padding: 10px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    text-align: center;
+    background: rgba(255,255,255,0.8);
+    color: black;
+}
+
+.campaign-content {
+    padding: 15px 20px;
+    color: white;
+    text-align: center;
+}
+
+.campaign-content h3 {
+    font-family: 'Didot', serif;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.campaign-content p {
+    font-size: 1rem;
+    line-height: 1.4;
+    color: white;
+}
+
+.my-button {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #6f1306; 
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-top: 10px;
+}
+
+.my-button:hover {
+    background-color: #cc0000; 
+    transform: scale(1.05);
+}
+
+footer {
+    margin-left: 220px;
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #bc9864;
+    background: rgba(0, 0, 0, 0.4);
+    width: calc(100% - 220px);
+}
+
+.footer-icons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 5px;
+}
+
+.footer-icons a {
+    color: white;
+    font-size: 18px;
+}
+
+@media (max-width: 768px) {
+  nav {
+    position: relative;
+    width: 100%;
+    flex-direction: row;
+  }
+  main, footer {
+    margin-left: 0;
+    width: 100%;
+  }
+  .campaigns {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Lightbox close button */
+.lb-close {
+  font-size: 40px !important;
+  color: white !important;
+  top: 15px !important;
+  right: 20px !important;
+}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+        <img src="C:\Users\maenn\OneDrive\Documents\MamingWebDev\IMG\Logo.jpg" class="logo">
+    </div>
+    <div class="header-right">
+        <!-- Cart Icon Beside Menu Button -->
+        <a href="cart.html" class="cart-link"><i class="fas fa-shopping-cart"></i></a>
+        <div class="hamburger" id="hamburger">&#9776;</div>
+    </div>
+</header>
+
+<nav class="sidebar" id="sidebar">
+    <ul>
+        <li><a href="indexesss.html">Home</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="watches.html" class="active-link">Watches</a></li>
+        <li><a href="jewelry.html">Jewelry</a></li>
+        <li><a href="Contact Us.html">Contact Us</a></li>
+    </ul>
+</nav>
+
+<main>
+    <h2>ALL NECKLACES</h2>
+    <div class="campaigns">
+
+      <!-- ✅ Campaign 1 -->
+      <div class="campaign-item">
+        <a href="ce4e6fd6ce96ba41ad2ec136c43db691.jpg" data-lightbox="spring2025" data-title="Santos de Cartier">
+          <img src="C:\Users\maenn\OneDrive\Documents\MamingWebDev\necklaces images\grain de cafe necklace.jpg" alt="Spring/Summer 2025" />
+        </a>
+        <div class="caption">Grain de Cafe</div>
+        <div class="campaign-content">
+          <h3>₱10,000</h3>
+          <a href="cart.html" class="my-button add-to-cart" data-product="Grain de Cafe">ADD TO CART</a>
+        </div>
+      </div>
+
+      <!-- ✅ Campaign 2 -->
+      <div class="campaign-item">
+        <a href="laaaaaa.jpg" data-lightbox="urban" data-title="Main look – City backdrop">
+          <img src="C:\Users\maenn\OneDrive\Documents\MamingWebDev\necklaces images\panthere de cartier necklace.jpg" alt="Urban Elegance" />
+        </a>
+        <div class="caption">Panthere de Cartier</div>
+        <div class="campaign-content">
+          <h3>₱30,000</h3>
+          <a href="cart.html" class="my-button add-to-cart" data-product="Panthere de Cartier">ADD TO CART</a>
+        </div>
+      </div>
+
+      <!-- ✅ Campaign 3 -->
+      <div class="campaign-item">
+        <a href="9ab785241a7d15494647ca1195087976.jpg" data-lightbox="heritage" data-title="Classic heritage look">
+          <img src="C:\Users\maenn\OneDrive\Documents\MamingWebDev\necklaces images\trinity necklace.jpg" alt="Heritage Collection" />
+        </a>
+        <div class="caption">Trinity</div>
+        <div class="campaign-content">
+          <h3>₱50,000</h3>
+          <a href="cart.html" class="my-button add-to-cart" data-product="Trinity">ADD TO CART</a>
+        </div>
+      </div>
+
+      <!-- ✅ Campaign 4 -->
+      <div class="campaign-item">
+        <a href="6ca9c7d60ad7249031feb71f302ee23c.jpg" data-lightbox="nightfall" data-title="Evening gown main shot">
+          <img src="C:\Users\maenn\OneDrive\Documents\MamingWebDev\necklaces images\cartier fauna et flora necklace.jpg" alt="Nightfall Luxe" />
+        </a>
+        <div class="caption">Cartier Fauna et Flora</div>
+        <div class="campaign-content">
+          <h3>₱30,000</h3>
+          <a href="cart.html" class="my-button add-to-cart" data-product="Cartier Fauna et Flora">ADD TO CART</a>
+        </div>
+      </div>
+
+      <!-- ✅ Campaign 5 -->
+      <div class="campaign-item">
+        <a href="op3.jpg" data-lightbox="runway" data-title="Flowing silhouette main look">
+          <img src="C:\Users\maenn\OneDrive\Documents\MamingWebDev\necklaces images\cartier d'amour necklace.jpg" alt="Runway Romance" />
+        </a>
+        <div class="caption">Cartier d'amour</div>
+        <div class="campaign-content">
+          <h3>₱20,000</h3>
+          <a href="cart.html" class="my-button add-to-cart" data-product="Cartier d'amour">ADD TO CART</a>
+        </div>
+      </div>
+
+      <!-- ✅ Campaign 6 -->
+      <div class="campaign-item">
+        <a href="op4.jpg" data-lightbox="monochrome" data-title="Minimalist black & white look">
+          <img src="C:\Users\maenn\OneDrive\Documents\MamingWebDev\necklaces images\clash de cartier necklace.jpg" alt="Monochrome Magic" />
+        </a>
+        <div class="caption">Clash de Cartier</div>
+        <div class="campaign-content">
+          <h3>₱60,000</h3>
+          <a href="cart.html" class="my-button add-to-cart" data-product="Clash de Cartier">ADD TO CART</a>
+        </div>
+      </div>
+
+	<!-- ✅ Campaign 7 -->
+      <div class="campaign-item">
+        <a href="op4.jpg" data-lightbox="monochrome" data-title="Minimalist black & white look">
+          <img src="C:\Users\maenn\OneDrive\Documents\MamingWebDev\necklaces images\juste un clou necklace.jpg" alt="Monochrome Magic" />
+        </a>
+        <div class="caption">Juste un Clou</div>
+        <div class="campaign-content">
+          <h3>₱40,000</h3>
+          <a href="cart.html" class="my-button add-to-cart" data-product="Juste un Clou">ADD TO CART</a>
+        </div>
+      </div>
+
+	<!-- ✅ Campaign 8 -->
+      <div class="campaign-item">
+        <a href="op4.jpg" data-lightbox="monochrome" data-title="Minimalist black & white look">
+          <img src="C:\Users\maenn\OneDrive\Documents\MamingWebDev\necklaces images\love necklace.jpg" alt="Monochrome Magic" />
+        </a>
+        <div class="caption">Love</div>
+        <div class="campaign-content">
+          <h3>₱20,000</h3>
+          <a href="cart.html" class="my-button add-to-cart" data-product="Love">ADD TO CART</a>
+        </div>
+      </div>
+
+	<!-- ✅ Campaign 9 -->
+      <div class="campaign-item">
+        <a href="op4.jpg" data-lightbox="monochrome" data-title="Minimalist black & white look">
+          <img src="C:\Users\maenn\OneDrive\Documents\MamingWebDev\necklaces images\diamond collection necklace.jpg" alt="Monochrome Magic" />
+        </a>
+        <div class="caption">Diamond Collection</div>
+        <div class="campaign-content">
+          <h3>₱50,000</h3>
+          <a href="cart.html" class="my-button add-to-cart" data-product="Diamond Collection">ADD TO CART</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+<script>
+const hamburger = document.getElementById("hamburger");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+if (hamburger) {
+  hamburger.addEventListener("click", () => {
+      sidebar.classList.toggle("active");
+      overlay.classList.toggle("active");
+  });
+}
+
+if (overlay) {
+  overlay.addEventListener("click", () => {
+      sidebar.classList.remove("active");
+      overlay.classList.remove("active");
+  });
+}
+
+// ✅ Multiple Add to Cart buttons
+const cart = [];
+document.querySelectorAll(".add-to-cart").forEach(button => {
+  button.addEventListener("click", (e) => {
+    e.preventDefault();
+    const product = button.getAttribute("data-product");
+    cart.push(product);
+    alert(product + " added to cart!");
+    console.log("Cart:", cart);
+  });
+});
+</script>
+
+<footer>
+  <div class="footer-icons">
+    <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+  </div>
+  <p>© 2025 Cartier. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lightbox2@2/dist/js/lightbox-plus-jquery.min.js"></script>
+<script>
+  lightbox.option({
+    'resizeDuration': 200,
+    'wrapAround': true,
+    'alwaysShowNavOnTouchDevices': true,
+    'fadeDuration': 300,
+    'imageFadeDuration': 300
+  })
+</script>
+
+</body>
+</html>
+
